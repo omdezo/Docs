@@ -1,4 +1,4 @@
-# Moody — Go Fundamentals
+# Moody, Go Fundamentals
 
 This page covers the first lessons: the very first program, printing & formatting,
 variables & types, booleans/conditionals, and loops.
@@ -7,7 +7,7 @@ variables & types, booleans/conditionals, and loops.
 
 ---
 
-## FirstCode.go — the first program
+## FirstCode.go, the first program
 
 ```go
 package main
@@ -26,19 +26,19 @@ func main() {
 
 The classic first steps:
 
-- `"go" + "lang"` — string **concatenation** with `+` → `golang`.
-- `1+1` inside `Println` — arithmetic; mixing a string label and a number is fine
+- `"go" + "lang"`: string **concatenation** with `+` → `golang`.
+- `1+1` inside `Println`: arithmetic; mixing a string label and a number is fine
   because `Println` accepts any types and space-separates them.
-- `7.0/3.0` — **float** division (the `.0` makes them floats), so you get
+- `7.0/3.0`: **float** division (the `.0` makes them floats), so you get
   `2.333…` rather than integer `2`.
-- `&&` (AND), `||` (OR), `!` (NOT) — the three boolean operators.
+- `&&` (AND), `||` (OR), `!` (NOT): the three boolean operators.
 
 > Every Go program starts in `package main` and runs `func main()`. `fmt` is the
 > formatting/printing package from the standard library.
 
 ---
 
-## printing.go — Printf and format verbs
+## printing.go, Printf and format verbs
 
 This file is a reference sheet for Go's `Printf` **format verbs** (the `%x`
 placeholders). Setup:
@@ -53,7 +53,7 @@ percentage := 94.5
 
 ```go
 fmt.Println("hello, ")      // adds spaces between args + a newline
-fmt.Print("world! \n")      // no automatic newline — you add \n yourself
+fmt.Print("world! \n")      // no automatic newline, you add \n yourself
 fmt.Printf("name: %v\n", name) // formatted, uses % verbs
 ```
 
@@ -61,7 +61,7 @@ fmt.Printf("name: %v\n", name) // formatted, uses % verbs
 
 | Verb | Meaning | Example output |
 |------|---------|----------------|
-| `%v` | **Default** format — Go decides | `omar` / `35` / `94.5` |
+| `%v` | **Default** format: Go decides | `omar` / `35` / `94.5` |
 | `%T` | The **type** of the value | `string` / `int` / `float64` |
 | `%s` | String, no quotes | `omar` |
 | `%q` | **Quoted** string (or rune for ints) | `"omar"` |
@@ -83,9 +83,9 @@ fmt.Printf("name left aligned: %-10s|\n", name)  // omar      | (left, width 10)
 fmt.Printf("name right aligned: %10s|\n", name)  //       omar| (right, width 10)
 ```
 
-- `%05d` — pad the number with leading zeros to 5 digits.
-- `%-10s` — left-align in a 10-wide field (the `-` means left).
-- `%10s` — right-align in a 10-wide field.
+- `%05d`: pad the number with leading zeros to 5 digits.
+- `%-10s`: left-align in a 10-wide field (the `-` means left).
+- `%10s`: right-align in a 10-wide field.
 
 > Memory aid from the notes: `%p` needs the **address** of a variable, so you pass
 > `&name`, not `name`.
@@ -95,7 +95,7 @@ fmt.Printf("name right aligned: %10s|\n", name)  //       omar| (right, width 10
 
 ---
 
-## variables.go — declaring variables & number types
+## variables.go, declaring variables & number types
 
 ### Three ways to declare
 
@@ -106,10 +106,10 @@ var namethree string         // declared, gets the zero value ("")
 nameFour := "TRAINING"       // short declaration (only inside functions)
 ```
 
-- `var x type = value` — fully explicit.
-- `var x = value` — Go infers the type.
-- `var x type` — no value yet, so it holds the **zero value** (empty string here).
-- `x := value` — the short form; declares **and** assigns, type inferred. Only legal
+- `var x type = value`: fully explicit.
+- `var x = value`: Go infers the type.
+- `var x type`: no value yet, so it holds the **zero value** (empty string here).
+- `x := value`: the short form; declares **and** assigns, type inferred. Only legal
   inside functions.
 
 ### Integer sizes & signedness
@@ -136,7 +136,7 @@ Scorethree := 1.5   // inferred as float64
 
 ---
 
-## Booleans.go — comparisons & control flow
+## Booleans.go, comparisons & control flow
 
 ```go
 age := 25
@@ -153,7 +153,7 @@ if age < 30 {
 ```
 
 The comparison operators return booleans. `==` tests equality (note: two equals
-signs — one would be assignment).
+signs, one would be assignment).
 
 ### continue and break inside a range loop
 
@@ -172,14 +172,14 @@ for index, value := range names {
 }
 ```
 
-- `continue` — jumps straight to the next iteration, skipping whatever's below it.
-- `break` — exits the loop completely.
+- `continue`: jumps straight to the next iteration, skipping whatever's below it.
+- `break`: exits the loop completely.
 
 ---
 
-## loops.go & for.go — every flavor of `for`
+## loops.go & for.go, every flavor of `for`
 
-Go has **only one loop keyword** — `for` — but it wears several hats.
+Go has **only one loop keyword**, `for`, but it wears several hats.
 
 ### 1. While-style (condition only)
 
@@ -228,9 +228,9 @@ fmt.Println("names after the loop:", names) // unchanged!
 ```
 
 **Key lesson from this file:** `value` in a range loop is a **copy** of the element.
-Assigning to it does **not** change the original slice — printing `names` afterward
+Assigning to it does **not** change the original slice, printing `names` afterward
 proves the slice is untouched. The `_` (blank identifier) is how you say "I don't
 need this value" when you only want one of the two.
 
 ![loops.go output](../assets/screenshots/moody/loops-output.png)
-*Screenshot placeholder — `go run loops.go` output.*
+*Screenshot placeholder: `go run loops.go` output.*

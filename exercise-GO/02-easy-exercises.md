@@ -1,4 +1,4 @@
-# exercise-GO — Easy Exercises
+# exercise-GO, Easy Exercises
 
 The Easy tier lives in the `easy/` package. The file `easy.go` holds the **menu**
 and all the **input helpers**; each exercise's actual logic lives in its own small
@@ -58,7 +58,7 @@ up any conversion error.
 
 ---
 
-## 1. Even or Odd — `OddEven.go`
+## 1. Even or Odd, `OddEven.go`
 
 ```go
 func CheckEvenOrOdd(number int) {
@@ -78,11 +78,11 @@ func CheckEvenOrOdd(number int) {
 text into an `int`, returns an error if it isn't a whole number.
 
 ![Even or Odd run](../assets/screenshots/exercise-go/easy-oddeven.png)
-*Screenshot placeholder — the Even/Odd exercise running.*
+*Screenshot placeholder: the Even/Odd exercise running.*
 
 ---
 
-## 2. Largest of Three — `LargestOfthree.go`
+## 2. Largest of Three, `LargestOfthree.go`
 
 ```go
 func FindLargestThree(num1, num2, num3 int) {
@@ -103,7 +103,7 @@ three numbers in a row, returning early if any of them fails to parse.
 
 ---
 
-## 3. Celsius → Fahrenheit — `TempCnv.go`
+## 3. Celsius → Fahrenheit, `TempCnv.go`
 
 ```go
 func ConvTemp(C float64) {
@@ -118,7 +118,7 @@ decimal place. The input helper reads an integer then casts it to `float64(num)`
 
 ---
 
-## 4. Simple Discounter — `Discounter.go`
+## 4. Simple Discounter, `Discounter.go`
 
 ```go
 func Discounter(price float64) {
@@ -141,7 +141,7 @@ price by 10% (`price * off`). `%0.2f` formats money to two decimals.
 
 ---
 
-## 5. Grading System — `Gradingsys.go`
+## 5. Grading System, `Gradingsys.go`
 
 ```go
 func GradingSys(score int) {
@@ -161,7 +161,7 @@ func GradingSys(score int) {
 }
 ```
 
-**Explanation:** A classic `if / else if` ladder. The **order matters** — the first
+**Explanation:** A classic `if / else if` ladder. The **order matters**, the first
 matching branch wins, so checking `>= 90` before `>= 80` is what makes the buckets
 work. The very first guard rejects impossible scores (`> 100` or `< 0`).
 
@@ -175,7 +175,7 @@ work. The very first guard rejects impossible scores (`> 100` or `< 0`).
 
 ---
 
-## 6. Swap Two Numbers — `SwapTwonum.go`
+## 6. Swap Two Numbers, `SwapTwonum.go`
 
 ```go
 func Swaptwo(number int) {
@@ -202,7 +202,7 @@ The guard rejects anything that isn't a two-digit number.
 
 ---
 
-## 7. Days → Weeks — `Daysconv.go`
+## 7. Days → Weeks, `Daysconv.go`
 
 ```go
 func DaysToweeksconv(days int) {
@@ -221,7 +221,7 @@ leftover days. If there are no leftover days it prints a cleaner sentence.
 
 ---
 
-## 8. Electricity Bill — `Elecbill.go`
+## 8. Electricity Bill, `Elecbill.go`
 
 ```go
 func ElecBill(amount float64) {
@@ -254,7 +254,7 @@ first so invalid input is rejected before any pricing.
 
 ---
 
-## 9. Simple Calculator — `Calculator.go`
+## 9. Simple Calculator, `Calculator.go`
 
 ```go
 func Calcul(num1, num2 float64, opration string) {
@@ -293,11 +293,11 @@ n2, err := strconv.ParseFloat(parts[2], 64)
 So you type something like `12 * 4` and get `12.00 * 4.00 = 48.00`.
 
 ![Calculator run](../assets/screenshots/exercise-go/easy-calculator.png)
-*Screenshot placeholder — the calculator running (e.g. typing `12 * 4`).*
+*Screenshot placeholder: the calculator running (e.g. typing `12 * 4`).*
 
 ---
 
-### Screenshot — Easy menu
+### Screenshot, Easy menu
 
 ![Easy tier menu](../assets/screenshots/exercise-go/easy-menu.png)
-*Screenshot placeholder — replace with the Easy exercises menu.*
+*Screenshot placeholder: replace with the Easy exercises menu.*

@@ -1,11 +1,11 @@
-# Moody — Collections (Arrays, Slices, Maps, Range)
+# Moody, Collections (Arrays, Slices, Maps, Range)
 
 This page covers Go's built-in collection types: arrays, slices, maps, and the
 `range` keyword that walks over all of them.
 
 ---
 
-## arrays.go — arrays vs slices
+## arrays.go, arrays vs slices
 
 ### Arrays (fixed size)
 
@@ -28,14 +28,14 @@ fmt.Println("length of colors array:", len(colors))  // 3
 ### Slices (flexible size)
 
 ```go
-var scores = []int{90, 80, 70}   // []int — no number = slice
+var scores = []int{90, 80, 70}   // []int: no number = slice
 scores[2] = 25                   // modify by index
 scores = append(scores, 60)      // grow it: now [90, 80, 25, 60]
 fmt.Println(scores, len(scores))
 ```
 
 A slice is the flexible version. Notice `[]int` has **no number** inside the
-brackets. `append` adds an element and returns the (possibly new) slice — you must
+brackets. `append` adds an element and returns the (possibly new) slice, you must
 assign the result back (`scores = append(...)`).
 
 ### Slice ranges (slicing)
@@ -52,13 +52,13 @@ rangethree := colors[:3]  // start to index 2
 
 ---
 
-## maps.go — key/value collections
+## maps.go, key/value collections
 
 ```go
 m := make(map[string]float64)   // create an empty map: string keys → float64 values
 m["apple"] = 4.65               // add / set
 m["banana"] = 3.22
-fmt.Println(m["apple"])         // 4.65 — read by key
+fmt.Println(m["apple"])         // 4.65, read by key
 ```
 
 ### The comma-ok idiom (does a key exist?)
@@ -71,7 +71,7 @@ if val, exists := m["banana"]; exists {
 
 Reading a map returns **two** values: the value, and a boolean saying whether the
 key was actually present. This matters because a missing key returns the **zero
-value** (here `0.0`) — without the boolean you couldn't tell "the value is 0" from
+value** (here `0.0`), without the boolean you couldn't tell "the value is 0" from
 "the key is missing."
 
 ### Deleting & iterating
@@ -97,18 +97,18 @@ fmt.Println(phoneBook[91244525]) // Omar
 phoneBook[91244528] = "browser"  // add a new entry
 ```
 
-Map keys don't have to be strings — here they're `int`s. This is a **map literal**:
+Map keys don't have to be strings, here they're `int`s. This is a **map literal**:
 filling it at declaration time.
 
 > ⚠️ **Map order is not guaranteed.** Ranging over a map gives keys in a random
-> order each run — never rely on map iteration order.
+> order each run, never rely on map iteration order.
 
 ![maps.go output](../assets/screenshots/moody/maps-output.png)
-*Screenshot placeholder — `go run maps.go` output.*
+*Screenshot placeholder: `go run maps.go` output.*
 
 ---
 
-## rage-built-in-types.go — range over everything
+## rage-built-in-types.go, range over everything
 
 `range` works the same way across all the built-in collection types. This file
 demonstrates each:

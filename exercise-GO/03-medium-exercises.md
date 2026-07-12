@@ -1,4 +1,4 @@
-# exercise-GO — Medium Exercises
+# exercise-GO, Medium Exercises
 
 The Medium tier lives in `medium/`. As with Easy, `medium.go` holds the **menu** and
 **input helpers**, and each exercise has its own file. The step up here is **loops**
@@ -31,7 +31,7 @@ whether to loop again.
 
 ---
 
-## 1. Basic ATM — `ATM.go`
+## 1. Basic ATM, `ATM.go`
 
 This is the first exercise that holds **state between actions** using a
 package-level variable:
@@ -63,10 +63,10 @@ func ATM(num1, num2 float64, choice string) {
 **Explanation:**
 
 - `var balance float64 = 1000.0` is declared **outside** any function, so it lives
-  for the whole program run — deposits and withdrawals accumulate.
+  for the whole program run, deposits and withdrawals accumulate.
 - A `switch` with **multiple values per case** (`case "1", "Deposit":`) lets the
   same branch match either the menu number or a word.
-- **Withdraw guards against overdraft** — if the balance is smaller than the
+- **Withdraw guards against overdraft**: if the balance is smaller than the
   requested amount, it refuses and returns early.
 
 The input side (`InputAtm`) is more involved than other helpers: it prints its own
@@ -90,11 +90,11 @@ So `num1` carries the deposit amount, `num2` the withdrawal amount, and the bare
 `"3"` (check balance) needs no amount at all.
 
 ![ATM run](../assets/screenshots/exercise-go/medium-atm.png)
-*Screenshot placeholder — the ATM running (deposit/withdraw).*
+*Screenshot placeholder: the ATM running (deposit/withdraw).*
 
 ---
 
-## 2. Factorial — `Factorial.go`
+## 2. Factorial, `Factorial.go`
 
 ```go
 func fact(n int) int {
@@ -105,7 +105,7 @@ func fact(n int) int {
 }
 ```
 
-**Explanation:** This is **recursion** — a function that calls itself.
+**Explanation:** This is **recursion**, a function that calls itself.
 
 - **Base case:** `fact(0) = 1`. This stops the recursion.
 - **Recursive case:** `fact(n) = n × fact(n-1)`.
@@ -115,7 +115,7 @@ So `fact(4)` unrolls to `4 × 3 × 2 × 1 × 1 = 24`. The menu prints the result
 
 ---
 
-## 3. Sum of Even & Odd — `SumOddEven.go`
+## 3. Sum of Even & Odd, `SumOddEven.go`
 
 ```go
 func SumOddEven(n int) {
@@ -144,7 +144,7 @@ for `evenSum = evenSum + i`.
 
 ---
 
-## 4. Guessing Game — `Random.go`
+## 4. Guessing Game, `Random.go`
 
 ```go
 func Randomguess(reader *bufio.Reader) {
@@ -180,16 +180,16 @@ Unlike the other exercises, this one takes the `reader` directly and runs its ow
 inner loop, rather than being a one-shot input → logic call.
 
 ![Guessing game run](../assets/screenshots/exercise-go/medium-guess.png)
-*Screenshot placeholder — the guessing game running with the higher/lower hints.*
+*Screenshot placeholder: the guessing game running with the higher/lower hints.*
 
 ---
 
 ## 5–7. Pattern printers (the nested-loop trio)
 
-These three exercises are all about **nested loops** — an outer loop for rows, inner
+These three exercises are all about **nested loops**, an outer loop for rows, inner
 loops for what to print on each row.
 
-### 5. Left-aligned triangle — `pattren.go`
+### 5. Left-aligned triangle, `pattren.go`
 
 ```go
 func PrintPattern(n int) {
@@ -211,7 +211,7 @@ Row `i` prints `i` stars, then a newline. With `n = 4`:
 ****
 ```
 
-### 6. Pyramid — `Pyramidpattren.go`
+### 6. Pyramid, `Pyramidpattren.go`
 
 ```go
 func PrintPrymidPattern(n int) {
@@ -229,8 +229,8 @@ func PrintPrymidPattern(n int) {
 
 Each row has two inner loops:
 
-- **Spaces loop** — prints `n - i` leading spaces, which is what centers the pyramid.
-- **Stars loop** — prints `2*i - 1` stars (1, 3, 5, 7…), giving the odd-numbered
+- **Spaces loop**: prints `n - i` leading spaces, which is what centers the pyramid.
+- **Stars loop**: prints `2*i - 1` stars (1, 3, 5, 7…), giving the odd-numbered
   widths that make a triangle.
 
 With `n = 4`:
@@ -242,7 +242,7 @@ With `n = 4`:
 *******
 ```
 
-### 7. Diamond — `Daimondpattren.go`
+### 7. Diamond, `Daimondpattren.go`
 
 ```go
 func PrintDiamond(n int) {
@@ -285,11 +285,11 @@ the widest middle row twice. With `n = 4`:
 ```
 
 ![Diamond pattern run](../assets/screenshots/exercise-go/medium-diamond.png)
-*Screenshot placeholder — the diamond pattern printed in the terminal.*
+*Screenshot placeholder: the diamond pattern printed in the terminal.*
 
 ---
 
-### Screenshot — Medium menu
+### Screenshot, Medium menu
 
 ![Medium tier menu](../assets/screenshots/exercise-go/medium-menu.png)
-*Screenshot placeholder — replace with the Medium exercises menu.*
+*Screenshot placeholder: replace with the Medium exercises menu.*

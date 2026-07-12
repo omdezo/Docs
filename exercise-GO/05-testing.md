@@ -1,11 +1,11 @@
-# exercise-GO — Testing
+# exercise-GO, Testing
 
 The Hard tier ships with **unit tests**. This page explains how they work and why
 the project was structured to make them possible.
 
 ## Why the "Calc" functions exist
 
-A function that reads from the keyboard and prints to the screen is hard to test —
+A function that reads from the keyboard and prints to the screen is hard to test , 
 a test can't easily type input or read the screen. So the Hard tier splits every
 exercise into:
 
@@ -51,10 +51,10 @@ func TestCalcRemoveDuplicates(t *testing.T) {
 }
 ```
 
-**`TestCalcMaxMin`** — feeds a known slice and asserts the max/min are what we
+**`TestCalcMaxMin`**, feeds a known slice and asserts the max/min are what we
 expect. `t.Fatalf` reports a failure **and** stops that test immediately.
 
-**`TestCalcRemoveDuplicates`** — calls the dedup function, dumps the result into a
+**`TestCalcRemoveDuplicates`**, calls the dedup function, dumps the result into a
 set, and checks every expected value (1, 2, 3) survived. It checks **membership**
 rather than exact order, because dedup doesn't promise an order.
 
@@ -78,9 +78,9 @@ func TestCalcIsPalindrome(t *testing.T) {
 }
 ```
 
-**`TestCalcCountVowels`** — `"Hello World"` has vowels e, o, o → 3.
+**`TestCalcCountVowels`**, `"Hello World"` has vowels e, o, o → 3.
 
-**`TestCalcIsPalindrome`** — checks both a positive case (the classic Panama
+**`TestCalcIsPalindrome`**, checks both a positive case (the classic Panama
 sentence, which relies on the normalization step) and a negative case.
 
 ## How to run the tests
@@ -114,10 +114,10 @@ ok      exercise-go/hard    0.003s
 
 The other pure functions aren't covered yet but are easy targets:
 
-- `CalcReverse` — reverse of `[1,2,3]` should be `[3,2,1]`.
-- `CalcSortAsc` — sorts into ascending order.
-- `CalcCountEvenOdd` — returns the right even/odd counts.
-- `CalcSecondLargest` — returns the second largest, and errors on `< 2` elements.
-- `CalcSearchIndices` — returns all indices of a target.
-- `CalcReverseString` / `CalcCharFreq` — string twins.
-- `CalcFindStudentByID` / `CalcHighestGrade` / `CalcYearlySalary` — struct twins.
+- `CalcReverse`: reverse of `[1,2,3]` should be `[3,2,1]`.
+- `CalcSortAsc`: sorts into ascending order.
+- `CalcCountEvenOdd`: returns the right even/odd counts.
+- `CalcSecondLargest`: returns the second largest, and errors on `< 2` elements.
+- `CalcSearchIndices`: returns all indices of a target.
+- `CalcReverseString` / `CalcCharFreq`: string twins.
+- `CalcFindStudentByID` / `CalcHighestGrade` / `CalcYearlySalary`: struct twins.

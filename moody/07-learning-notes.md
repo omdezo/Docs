@@ -1,7 +1,7 @@
-# Moody — My Learning Notes
+# Moody, My Learning Notes
 
 While I was going through the course I kept a file called `whatilearned.md` where I
-jotted down whatever stood out to me after each topic — the stuff that surprised me,
+jotted down whatever stood out to me after each topic, the stuff that surprised me,
 the things that were different from languages I already knew, the little gotchas I
 didn't want to forget. This page is me writing those notes out properly.
 
@@ -20,7 +20,7 @@ flexible. That was enough to get me going.
 ## Printing (course 1)
 
 This was just me testing the basic printing and operation methods to get a feel for
-the language. Nothing deep — I mostly wanted to see output on the screen. → `printing.go`
+the language. Nothing deep, I mostly wanted to see output on the screen. → `printing.go`
 
 ## Variables, strings & numbers (course 2)
 
@@ -45,14 +45,14 @@ I got my answer. → `printing.go`
 ## Arrays & slices (course 4)
 
 This was about the different ways to declare and initialize an array, and the two ways
-I learned to slice — slicing with the array method, and slicing with the range method.
+I learned to slice, slicing with the array method, and slicing with the range method.
 → `arrays.go`
 
 ## The standard library (course 5)
 
 Go ships with a lot out of the box, and here I touched `strings` and `sort`.
 
-With `strings` I used the usual stuff — `Contains`, `ReplaceAll`, `ToUpper`, `Index`,
+With `strings` I used the usual stuff, `Contains`, `ReplaceAll`, `ToUpper`, `Index`,
 `Split`. The thing I noticed is that **none of them change the original value**.
 Strings are immutable in Go, so everything returns a new value. I checked it myself by
 printing the original string after running all of those, and it was completely
@@ -61,11 +61,11 @@ unchanged.
 For `sort` I sorted ints and strings with `sort.Ints` and `sort.Strings`, then used
 `SearchInts` and `SearchStrings` to find indexes. One thing to be careful about: the
 search functions **only work if the slice is already sorted first**. If it isn't, you
-don't get an error — you just silently get back a wrong index. → `standardLibrary.go`
+don't get an error, you just silently get back a wrong index. → `standardLibrary.go`
 
 ## Arrays & slices, deeper (course 6)
 
-Arrays are fixed size, and the size is actually **part of the type** — so `[3]string`
+Arrays are fixed size, and the size is actually **part of the type**, so `[3]string`
 and `[5]string` are completely different types, not the same thing with different
 lengths. Slices are the flexible version; they use arrays under the hood but I don't
 deal with the size directly. `append` doesn't modify the slice in place, it returns a
@@ -79,7 +79,7 @@ writing down everything and only noted things that surprised me from there.
 
 One more thing that stood out: returning multiple values fixes error handling in a way
 I hadn't seen before. I have to know during compiling whether there's a problem in the
-code — it's not like C, C#, C++, TS, Java, or JS. If there's an error, Go **forces** me
+code, it's not like C, C#, C++, TS, Java, or JS. If there's an error, Go **forces** me
 to handle it instead of letting me compile and ignore it. → `multiple_return_values.go`
 
 ---
@@ -89,7 +89,7 @@ observation here I can jump straight to it:
 
 | What I noted | Where the code lives |
 |--------------|----------------------|
-| Printing & format verbs | [01 — Go fundamentals](01-go-fundamentals.md) |
-| Immutable strings, `sort` gotcha | [05 — Standard library & constants](05-standard-library-and-constants.md) |
-| Arrays vs slices, range | [02 — Collections](02-collections.md) |
-| Multiple return values | [03 — Functions](03-functions.md) |
+| Printing & format verbs | [01: Go fundamentals](01-go-fundamentals.md) |
+| Immutable strings, `sort` gotcha | [05: Standard library & constants](05-standard-library-and-constants.md) |
+| Arrays vs slices, range | [02: Collections](02-collections.md) |
+| Multiple return values | [03: Functions](03-functions.md) |

@@ -1,8 +1,8 @@
-# exercise-GO — Hard Exercises
+# exercise-GO, Hard Exercises
 
 The Hard tier (`hard/`) is the largest and best-structured part of the project. It
-covers the four core Go data tools — **arrays/slices, strings/runes, maps, and
-structs** — and it introduces a deliberate split that makes the code **testable**.
+covers the four core Go data tools, **arrays/slices, strings/runes, maps, and
+structs**, and it introduces a deliberate split that makes the code **testable**.
 
 ## The "interactive vs. pure" split
 
@@ -10,19 +10,19 @@ Each topic exists in **two files**:
 
 | File | Role | Has `fmt.Print`? | Testable? |
 |------|------|------------------|-----------|
-| `arraysandslice.go`, `strings.go`, `maps.go`, `structs.go` | **Interactive** — prompt the user, read input, print results | Yes | No |
-| `arrays_calc.go`, `strings_calc.go`, `maps_calc.go`, `structs_calc.go` | **Pure logic** — take values, return values, no I/O | No | Yes |
+| `arraysandslice.go`, `strings.go`, `maps.go`, `structs.go` | **Interactive**: prompt the user, read input, print results | Yes | No |
+| `arrays_calc.go`, `strings_calc.go`, `maps_calc.go`, `structs_calc.go` | **Pure logic**: take values, return values, no I/O | No | Yes |
 
 The pure `Calc...` functions take clean inputs and return clean outputs, so the unit
 tests (`*_calc_test.go`) can call them directly without faking a keyboard. This is
-the single most important idea in the whole project — see [05 — Testing](05-testing.md).
+the single most important idea in the whole project, see [05, Testing](05-testing.md).
 
 There's also `inputs.go`, which holds shared input wrappers (reading N integers,
 reading a search target, etc.) used by the interactive functions.
 
 ## The Hard menu structure
 
-`hard.go` is just menus — a top menu and four sub-menus:
+`hard.go` is just menus, a top menu and four sub-menus:
 
 ```go
 func Hard(reader *bufio.Reader) {
@@ -53,7 +53,7 @@ interactive function and then pauses with `"Press Enter to continue..."`.
 
 ---
 
-## A reusable input reader — `readNInts`
+## A reusable input reader, `readNInts`
 
 Most array exercises need "read N numbers". That's centralized:
 
@@ -77,14 +77,14 @@ func readNInts(prompt string, r *bufio.Reader) ([]int, error) {
 }
 ```
 
-- `make([]int, 0, n)` — creates a slice with **length 0 but capacity `n`**. Reserving
+- `make([]int, 0, n)`: creates a slice with **length 0 but capacity `n`**. Reserving
   capacity up front means `append` doesn't have to keep reallocating the backing
   array. (The identical `CalcReadNInts` in `arrays_calc.go` is the exported twin.)
 - Loops `n` times, parsing each line; any bad integer aborts the whole read.
 
 ---
 
-## 1. Arrays & Slices — `arraysandslice.go`
+## 1. Arrays & Slices, `arraysandslice.go`
 
 ### Initialization & Output
 
@@ -95,8 +95,8 @@ for i := 0; i < len(arr); i++ { fmt.Printf("arr[%d] = %d\n", i, arr[i]) }
 for i := range sl              { fmt.Printf("sl[%d] = %d\n", i, sl[i]) }
 ```
 
-Shows the difference between an **array** (`[5]int` — the `5` is part of the type)
-and a **slice** (`[]int` — no fixed size). Note the two loop styles: classic
+Shows the difference between an **array** (`[5]int`, the `5` is part of the type)
+and a **slice** (`[]int`, no fixed size). Note the two loop styles: classic
 index loop vs. `for i := range`.
 
 ### Max & Min
@@ -131,7 +131,7 @@ for i, j := 0, len(nums)-1; i < j; i, j = i+1, j-1 {
 
 **Two-pointer swap:** `i` starts at the front, `j` at the back. They walk toward
 each other, swapping as they go, and stop when they meet (`i < j`). The line
-`nums[i], nums[j] = nums[j], nums[i]` is Go's **tuple assignment** — it swaps both
+`nums[i], nums[j] = nums[j], nums[i]` is Go's **tuple assignment**, it swaps both
 values in a single statement with no temp variable.
 
 ### Search for a Number
@@ -209,11 +209,11 @@ old `first` slides down into `second`. If it only beats `second` (but is still l
 than `first`), it becomes the new `second`. A final guard handles "all values equal".
 
 ![Arrays sub-menu run](../assets/screenshots/exercise-go/hard-arrays.png)
-*Screenshot placeholder — the Arrays & Slices sub-menu running.*
+*Screenshot placeholder: the Arrays & Slices sub-menu running.*
 
 ---
 
-## 2. Strings — `strings.go` (interactive) + `strings_calc.go` (pure)
+## 2. Strings, `strings.go` (interactive) + `strings_calc.go` (pure)
 
 These work on **runes**, not bytes, which is the correct way to handle text in Go.
 
@@ -249,7 +249,7 @@ func CalcReverseString(s string) string {
 ```
 
 **Why `[]rune(s)` and not the raw string?** Strings in Go are immutable byte
-sequences, and indexing a string gives bytes — which breaks multi-byte characters.
+sequences, and indexing a string gives bytes, which breaks multi-byte characters.
 Converting to `[]rune` first means the two-pointer swap works correctly even on
 non-ASCII text. Then `string(runes)` converts back.
 
@@ -287,14 +287,14 @@ func CalcCharFreq(s string) map[rune]int {
 ```
 
 `freq[ch]++` increments the count for that rune. A missing key starts at the zero
-value `0`, so the first `++` makes it `1` — no initialization needed.
+value `0`, so the first `++` makes it `1`, no initialization needed.
 
 ![Strings sub-menu run](../assets/screenshots/exercise-go/hard-strings.png)
-*Screenshot placeholder — the Strings sub-menu running (e.g. a palindrome check).*
+*Screenshot placeholder: the Strings sub-menu running (e.g. a palindrome check).*
 
 ---
 
-## 3. Maps — `maps.go` (interactive) + `maps_calc.go` (pure)
+## 3. Maps, `maps.go` (interactive) + `maps_calc.go` (pure)
 
 Four mini-systems, all built on Go maps.
 
@@ -312,7 +312,7 @@ freq := make(map[string]int)
 for _, w := range fields { freq[w]++ }
 ```
 
-`strings.FieldsFunc` splits the sentence using a **custom splitter** — it breaks on
+`strings.FieldsFunc` splits the sentence using a **custom splitter**, it breaks on
 anything that isn't a letter or number, so punctuation is stripped automatically.
 Then each word is counted in a `map[string]int`.
 
@@ -320,11 +320,11 @@ Then each word is counted in a `map[string]int`.
 Both are full CRUD loops over a map. The phone book uses `map[string]string`
 (name → number); the inventory uses `map[string]int` (product → quantity). They show:
 
-- **Add / update** — `phonebook[name] = num` (same syntax does both).
-- **Search** — the **comma-ok** idiom: `if num, ok := phonebook[name]; ok { ... }`.
+- **Add / update**: `phonebook[name] = num` (same syntax does both).
+- **Search**: the **comma-ok** idiom: `if num, ok := phonebook[name]; ok { ... }`.
   `ok` is `true` only if the key exists, which distinguishes "missing" from "empty".
-- **Delete** — `delete(phonebook, name)`.
-- **Display** — `for k, v := range phonebook`.
+- **Delete**: `delete(phonebook, name)`.
+- **Display**: `for k, v := range phonebook`.
 
 The pure twins in `maps_calc.go` extract the reusable bits:
 
@@ -335,15 +335,15 @@ func CalcSearchInventory(inv map[string]int, product string) (int, bool) {
 }
 ```
 
-> Maps are **reference types** in Go — passing a map into a function and mutating it
+> Maps are **reference types** in Go, passing a map into a function and mutating it
 > (like `CalcAddOrUpdateInventory`) changes the caller's map too, no pointer needed.
 
 ![Maps sub-menu run](../assets/screenshots/exercise-go/hard-maps.png)
-*Screenshot placeholder — the Maps sub-menu running (e.g. the phone book).*
+*Screenshot placeholder: the Maps sub-menu running (e.g. the phone book).*
 
 ---
 
-## 4. Structs — `structs.go` (interactive) + `structs_calc.go` (pure)
+## 4. Structs, `structs.go` (interactive) + `structs_calc.go` (pure)
 
 Defines three struct types and exercises them.
 
@@ -410,11 +410,11 @@ The interactive version reads an `Employee`, then prints
 `emp.MonthlySalary * 12` as the yearly figure.
 
 ![Structs sub-menu run](../assets/screenshots/exercise-go/hard-structs.png)
-*Screenshot placeholder — the Structs sub-menu running (e.g. student info).*
+*Screenshot placeholder: the Structs sub-menu running (e.g. student info).*
 
 ---
 
-### Screenshot — Hard menu
+### Screenshot, Hard menu
 
 ![Hard tier menu](../assets/screenshots/exercise-go/hard-menu.png)
-*Screenshot placeholder — replace with the Hard exercises menu.*
+*Screenshot placeholder: replace with the Hard exercises menu.*

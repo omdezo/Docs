@@ -1,11 +1,11 @@
-# Moody — Functions
+# Moody, Functions
 
 This page covers functions, passing functions as arguments, returning multiple
 values, variadic functions, and recursion.
 
 ---
 
-## functions.go — defining & passing functions
+## functions.go, defining & passing functions
 
 ```go
 func sayGreeting(n string) {
@@ -40,7 +40,7 @@ cycleNames([]string{"omar", "ahmed", "hassan"}, sayBye)      // bye to everyone
 ```
 
 The same loop runs different behavior depending on which function you hand it. This
-is "higher-order functions" — a function that takes another function as a parameter.
+is "higher-order functions", a function that takes another function as a parameter.
 
 ### 2. Functions that return a value
 
@@ -55,9 +55,9 @@ fmt.Printf("area of circle1 %.2f\n", a1)  // formatted to 2 decimals
 
 ---
 
-## multiple_return_values.go — returning more than one thing
+## multiple_return_values.go, returning more than one thing
 
-Go functions can return **several values at once** — used everywhere for the
+Go functions can return **several values at once**, used everywhere for the
 `(result, error)` pattern.
 
 ```go
@@ -77,9 +77,9 @@ func getInitials(n string) (string, string) {   // returns TWO strings
 
 **Walkthrough:**
 
-- `strings.ToUpper(n)` — uppercase the whole name.
-- `strings.Split(s, " ")` — break it into words on spaces.
-- `name[:1]` — the first character of each word (a slice of the string).
+- `strings.ToUpper(n)`: uppercase the whole name.
+- `strings.Split(s, " ")`: break it into words on spaces.
+- `name[:1]`: the first character of each word (a slice of the string).
 - The function returns the **first two** initials. If there's only one word, it
   returns a `"_"` placeholder for the missing second initial.
 
@@ -96,7 +96,7 @@ fn3, sn3 := getInitials("mohamed")     // "M", "_"
 
 ---
 
-## variadic-func.go — functions with any number of arguments
+## variadic-func.go, functions with any number of arguments
 
 ```go
 func sum(nums ...int) {     // ...int = "zero or more ints"
@@ -109,7 +109,7 @@ func sum(nums ...int) {     // ...int = "zero or more ints"
 }
 ```
 
-The `...int` makes `sum` **variadic** — you can pass any number of ints:
+The `...int` makes `sum` **variadic**, you can pass any number of ints:
 
 ```go
 sum(1, 2)        // works
@@ -121,18 +121,18 @@ sum(nums...)     // spread an existing slice with the ... suffix
 
 **Two uses of `...`:**
 
-- In the **parameter** (`nums ...int`) — "accept any number of ints", collected into
+- In the **parameter** (`nums ...int`): "accept any number of ints", collected into
   a slice.
-- At the **call site** (`nums...`) — "spread this slice out" as individual arguments.
+- At the **call site** (`nums...`): "spread this slice out" as individual arguments.
 
 ---
 
-## recursion.go — functions that call themselves
+## recursion.go, functions that call themselves
 
 ```go
 func fact(n int) int {
 	if n == 0 {
-		return 1          // base case — stops the recursion
+		return 1          // base case, stops the recursion
 	}
 	return n * fact(n-1)  // recursive case
 }
@@ -157,7 +157,7 @@ fmt.Println(fib(7))            // 13
 **Why declare `fib` separately first?** Because the function body refers to `fib`
 itself. You have to declare the variable on its own line so the name exists *before*
 the function literal that uses it. This is an **anonymous function** (a function with
-no name) stored in a variable — a "closure".
+no name) stored in a variable, a "closure".
 
 | Concept | In this file |
 |---------|--------------|
@@ -167,4 +167,4 @@ no name) stored in a variable — a "closure".
 | Anonymous function in a variable | `fib` |
 
 ![recursion.go output](../assets/screenshots/moody/recursion-output.png)
-*Screenshot placeholder — `go run recursion.go` output (fact and fib).*
+*Screenshot placeholder: `go run recursion.go` output (fact and fib).*

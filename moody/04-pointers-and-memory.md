@@ -1,4 +1,4 @@
-# Moody — Pointers & Memory
+# Moody, Pointers & Memory
 
 This page covers two closely-related lessons: **pointers** (`pointers.go`) and the
 difference between **value types and reference types** (`passbyvalue.go`). Together
@@ -7,7 +7,7 @@ change it, does the original change too?"*
 
 ---
 
-## pointers.go — addresses, `&`, and `*`
+## pointers.go, addresses, `&`, and `*`
 
 ```go
 func updateName(x *string) {   // x is a POINTER to a string
@@ -29,14 +29,14 @@ func main() {
 
 **The two operators:**
 
-- `&` (address-of) — gives you the **memory address** of a variable. `&name` is
+- `&` (address-of): gives you the **memory address** of a variable. `&name` is
   "where `name` lives in memory."
-- `*` (dereference) — when used on a pointer, gives you **the value stored at that
+- `*` (dereference): when used on a pointer, gives you **the value stored at that
   address**. `*m` follows the pointer back to the actual string.
 - `*string` in a parameter type means "a pointer to a string."
 
 **Why this matters:** `updateName` receives the **address** of `name`, not a copy of
-its text. So `*x = "wedge"` writes through the pointer to the original variable —
+its text. So `*x = "wedge"` writes through the pointer to the original variable , 
 and after the call, `name` really is `"wedge"`. Without the pointer, the function
 would only change a local copy and `name` would stay `"Omar"`.
 
@@ -46,7 +46,7 @@ would only change a local copy and `name` would stay `"Omar"`.
 
 ---
 
-## passbyvalue.go — value types vs reference types
+## passbyvalue.go, value types vs reference types
 
 This file makes the rule concrete by showing **both** behaviors side by side.
 
@@ -62,12 +62,12 @@ func updateMenu(m map[string]float64) {  // takes a map (reference type)
 }
 
 func main() {
-	// (A) value type — a string
+	// (A) value type: a string
 	name := "Omar"
 	name = updateName(name)              // must reassign to see the change
 	fmt.Println("After function call:", name) // dude
 
-	// (B) reference type — a map
+	// (B) reference type: a map
 	menu := map[string]float64{
 		"burger": 5.99,
 		"pizza":  8.99,
@@ -81,14 +81,14 @@ func main() {
 
 The file's own comments name them:
 
-**(A) Value types** — `int`, `float`, `bool`, `string`, `struct`, `array`.
+**(A) Value types**, `int`, `float`, `bool`, `string`, `struct`, `array`.
 When you pass these into a function, the function gets a **copy**. Changing the copy
-does **not** affect the original — that's why `updateName` has to **return** the new
+does **not** affect the original, that's why `updateName` has to **return** the new
 value and the caller has to reassign it (`name = updateName(name)`).
 
-**(B) Reference types** — `slice`, `map`, `channel`, `pointer`, `function`.
+**(B) Reference types**, `slice`, `map`, `channel`, `pointer`, `function`.
 These point at underlying data. Passing one in lets the function change the shared
-data directly — `updateMenu` mutates `menu` with no return value and no reassignment.
+data directly, `updateMenu` mutates `menu` with no return value and no reassignment.
 
 | Type group | Examples | Passing into a function gives you… | Changes affect original? |
 |------------|----------|-------------------------------------|--------------------------|
@@ -96,9 +96,9 @@ data directly — `updateMenu` mutates `menu` with no return value and no reassi
 | **Reference** | slice, map, channel, pointer, function | a reference to shared data | Yes |
 
 **The connection to pointers:** if you *want* a value type (like a string or struct)
-to be modified in place, you pass a **pointer** to it — which is exactly what
+to be modified in place, you pass a **pointer** to it, which is exactly what
 `pointers.go` showed, and exactly what the bill project's methods do with
 `(b *Bill)` receivers (see [page 06](06-structs-and-bill-project.md)).
 
 ![passbyvalue.go output](../assets/screenshots/moody/passbyvalue-output.png)
-*Screenshot placeholder — `go run passbyvalue.go` output (string vs map behavior).*
+*Screenshot placeholder: `go run passbyvalue.go` output (string vs map behavior).*

@@ -1,4 +1,4 @@
-# exercise-GO — Overview
+# exercise-GO, Overview
 
 > A small collection of CLI exercises written in Go, built as a hands-on learning
 > playground during the Rihal intern period.
@@ -10,7 +10,7 @@ lets you pick a difficulty tier. Each tier is its own Go package with its own
 sub-menu of small exercises. You choose an exercise, the program asks for input,
 runs the exercise, prints the result, and returns you to the menu.
 
-The whole thing is intentionally tiny and educational — the goal was to get
+The whole thing is intentionally tiny and educational, the goal was to get
 comfortable with the core Go building blocks:
 
 - packages and how a multi-package Go program is wired together
@@ -25,7 +25,7 @@ comfortable with the core Go building blocks:
 |------|---------|-------|
 | **Easy** | `easy/` | One-function exercises: odd/even, temperature conversion, grading, calculator… |
 | **Medium** | `medium/` | Loops & recursion: ATM, factorial, patterns (pyramid/diamond), guessing game |
-| **Hard** | `hard/` | Data structures: arrays/slices, strings/runes, maps, structs — with unit tests |
+| **Hard** | `hard/` | Data structures: arrays/slices, strings/runes, maps, structs, with unit tests |
 
 ## Project layout
 
@@ -75,16 +75,16 @@ exercise-GO/
 
 ## Read next
 
-- [01 — Architecture & program flow](01-architecture-and-flow.md)
-- [02 — Easy exercises](02-easy-exercises.md)
-- [03 — Medium exercises](03-medium-exercises.md)
-- [04 — Hard exercises](04-hard-exercises.md)
-- [05 — Testing](05-testing.md)
-- [06 — Docker & running](06-docker-and-running.md)
+- [01: Architecture & program flow](01-architecture-and-flow.md)
+- [02: Easy exercises](02-easy-exercises.md)
+- [03: Medium exercises](03-medium-exercises.md)
+- [04: Hard exercises](04-hard-exercises.md)
+- [05: Testing](05-testing.md)
+- [06: Docker & running](06-docker-and-running.md)
 
 ---
 
-### Screenshot — first launch
+### Screenshot, first launch
 
 ![exercise-GO main menu on launch](../assets/screenshots/exercise-go/main-menu.png)
-*Screenshot placeholder — replace with a real screenshot of the main difficulty menu.*
+*Screenshot placeholder: replace with a real screenshot of the main difficulty menu.*

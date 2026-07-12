@@ -1,4 +1,4 @@
-# Moody — Standard Library & Constants
+# Moody, Standard Library & Constants
 
 This page covers the standard-library tour (`standardLibrary.go`), constants
 (`constant.go`), and package-level declarations (`pacakge.go`). It also notes the
@@ -6,7 +6,7 @@ empty `Interfaces.go` stub.
 
 ---
 
-## standardLibrary.go — `strings` and `sort`
+## standardLibrary.go, `strings` and `sort`
 
 Go ships with a large standard library. This lesson touches two packages.
 
@@ -33,7 +33,7 @@ fmt.Println("original string value =", greeting)        // UNCHANGED
 | `Split(s, sep)` | break into a slice on `sep` |
 
 **The key lesson (this one stood out to me):** none of these change
-the original `greeting`. **Strings in Go are immutable** — every function returns a
+the original `greeting`. **Strings in Go are immutable**, every function returns a
 **new** value and leaves the input alone. Printing `greeting` at the end proves it's
 unchanged.
 
@@ -49,20 +49,20 @@ sort.Strings(names)                    // [ahmed hassan mohamed omar]
 fmt.Println(sort.SearchStrings(names, "hassan")) // 1
 ```
 
-- `sort.Ints` / `sort.Strings` — sort a slice **in place** (they DO modify it,
+- `sort.Ints` / `sort.Strings`: sort a slice **in place** (they DO modify it,
   unlike the strings functions).
-- `sort.SearchInts` / `sort.SearchStrings` — **binary search** for a value's index.
+- `sort.SearchInts` / `sort.SearchStrings`: **binary search** for a value's index.
 
 > ⚠️ **A gotcha I hit:** the `Search...` functions only work on an
-> **already-sorted** slice. On an unsorted slice they don't error — they silently
+> **already-sorted** slice. On an unsorted slice they don't error, they silently
 > return a **wrong** index. Always sort first.
 
 ![standardLibrary.go output](../assets/screenshots/moody/stdlib-output.png)
-*Screenshot placeholder — `go run standardLibrary.go` output.*
+*Screenshot placeholder: `go run standardLibrary.go` output.*
 
 ---
 
-## constant.go — constants
+## constant.go, constants
 
 ```go
 const s string = "constant"
@@ -82,19 +82,19 @@ func main() {
 
 - `const` declares a value that **can't change** after it's set. `s` is a typed
   constant (`string`).
-- `n` is an **untyped** constant. Untyped constants are flexible — Go fits them to
+- `n` is an **untyped** constant. Untyped constants are flexible: Go fits them to
   whatever type the context needs.
-- `d = 3e20 / n` — a large compile-time calculation (`3e20` is scientific notation
+- `d = 3e20 / n`: a large compile-time calculation (`3e20` is scientific notation
   for 3×10²⁰).
-- `int64(d)` — an explicit **type conversion** so the float-ish constant prints as a
+- `int64(d)`: an explicit **type conversion** so the float-ish constant prints as a
   64-bit integer.
-- `math.Sin(n)` — here the untyped `n` is automatically treated as a `float64`,
+- `math.Sin(n)`: here the untyped `n` is automatically treated as a `float64`,
   because that's what `math.Sin` requires. The same constant adapted to two
-  different types depending on use — that's the point of untyped constants.
+  different types depending on use, that's the point of untyped constants.
 
 ---
 
-## pacakge.go — package-level declarations
+## pacakge.go, package-level declarations
 
 ```go
 package main
@@ -114,7 +114,7 @@ func main() {
 ```
 
 This shows that variables (`points`) and functions (`sayHello`) can be declared at
-the **package level** — outside `main()`. Package-level declarations are visible to
+the **package level**, outside `main()`. Package-level declarations are visible to
 every function in the package and live for the whole program's run (the same idea the
 exercise-GO ATM used for its `balance`).
 
@@ -123,13 +123,13 @@ exercise-GO ATM used for its `balance`).
 
 ---
 
-## Interfaces.go — empty stub
+## Interfaces.go, empty stub
 
 ```go
 package main
 ```
 
-`Interfaces.go` currently contains only the package declaration — I left it as a
+`Interfaces.go` currently contains only the package declaration, I left it as a
 **placeholder** for a future lesson on interfaces that I haven't written yet. I already
 brushed up against the idea in the bill project's method work (page 06), so this is the
 file where I'll come back and do interfaces properly.

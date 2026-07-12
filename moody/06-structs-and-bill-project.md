@@ -1,4 +1,4 @@
-# Moody — Structs & the "Bill" Mini-Project
+# Moody, Structs & the "Bill" Mini-Project
 
 The bill project is the most complete piece of Moody. It's a small program that
 builds a restaurant-style bill, and it's **rebuilt several times** across sub-folders
@@ -75,9 +75,9 @@ func (b *Bill) addItem(name string, price float64) {
 }
 ```
 
-**The `(b *Bill)` part is a method receiver** — it attaches the function to the
+**The `(b *Bill)` part is a method receiver**, it attaches the function to the
 `Bill` type, so you call it as `mybill.format()`. The `*Bill` (pointer receiver)
-means the method works on the **actual** bill, not a copy — so `updateTip` and
+means the method works on the **actual** bill, not a copy, so `updateTip` and
 `addItem` really change it. This is the exact lesson from
 [pointers & pass-by-value](04-pointers-and-memory.md), applied for real.
 
@@ -88,13 +88,13 @@ means the method works on the **actual** bill, not a copy — so `updateTip` and
 - It ranges the items map to sum a running `total`, adds the tip, and returns one
   formatted string.
 
-> `(*b).tip = tip` and `b.tip = tip` mean the **same** thing — Go auto-dereferences
+> `(*b).tip = tip` and `b.tip = tip` mean the **same** thing, Go auto-dereferences
 > pointers for field access, so the explicit `(*b)` in `updateTip` is just showing
 > the long form.
 
 ---
 
-## Stage 1 — `structsandcustom/` (calling methods directly)
+## Stage 1, `structsandcustom/` (calling methods directly)
 
 ```go
 func main() {
@@ -110,11 +110,11 @@ The simplest driver: no input, no menu. It just **creates** a bill, **adds** an 
 methods even work?" stage.
 
 ![structsandcustom output](../assets/screenshots/moody/bill-stage1.png)
-*Screenshot placeholder — the stage 1 bill running, printing the formatted breakdown.*
+*Screenshot placeholder: the stage 1 bill running, printing the formatted breakdown.*
 
 ---
 
-## Stage 2 — `user_input/` (reading the keyboard)
+## Stage 2, `user_input/` (reading the keyboard)
 
 Adds the shared input helper and a create/prompt flow:
 
@@ -141,12 +141,12 @@ func promptOptions(b Bill) {
 ```
 
 This stage just proves it can **read** a bill name and an option from the user. The
-option isn't acted on yet — `promptOptions` only prints it back. (The commented-out
+option isn't acted on yet, `promptOptions` only prints it back. (The commented-out
 lines in the file show the longer `reader.ReadString` form that `getInput` replaced.)
 
 ---
 
-## Stage 3 — `switch statements/` (branching on the choice)
+## Stage 3, `switch statements/` (branching on the choice)
 
 Now `promptOptions` **acts** on the option with a `switch`:
 
@@ -173,11 +173,11 @@ func promptOptions(b Bill) {
 
 The new skill is the **`switch` on user input**, plus a neat trick: the `default`
 case calls `promptOptions(b)` again, so an invalid choice **re-prompts** the user.
-Prices are still read as raw text and only printed — converting them comes next.
+Prices are still read as raw text and only printed, converting them comes next.
 
 ---
 
-## Stage 4 — `Parsing Floats/` (text → numbers, real mutation)
+## Stage 4, `Parsing Floats/` (text → numbers, real mutation)
 
 This is where the bill actually changes. The `"a"` and `"t"` cases now **parse** the
 text into a `float64` and call the methods:
@@ -209,21 +209,21 @@ case "t":
 
 New skills:
 
-- **`strconv.ParseFloat(price, 64)`** — convert the typed string into a 64-bit float,
+- **`strconv.ParseFloat(price, 64)`**: convert the typed string into a 64-bit float,
   with an `error` if it isn't a number.
-- **Error handling on bad input** — print a message and re-prompt.
+- **Error handling on bad input**: print a message and re-prompt.
 - **Calling the mutating methods** (`b.addItem`, `b.updateTip`) so the data really
   changes.
 
 ---
 
-## Stage 5 — `saving files/` (persisting to disk)
+## Stage 5, `saving files/` (persisting to disk)
 
 The final stage adds a `save()` method and starts the bill **empty** so the user
 fills it themselves:
 
 ```go
-// in bill.go — note items starts empty here
+// in bill.go: note items starts empty here
 items: map[string]float64{},
 
 // save bill to a file
@@ -247,12 +247,12 @@ case "s":
 
 New skills:
 
-- **`os.WriteFile(path, data, 0644)`** — write bytes to a file. The path is built
+- **`os.WriteFile(path, data, 0644)`**: write bytes to a file. The path is built
   from the bill's name (`"bills/" + b.name + ".txt"`); `0644` is the Unix file
   permission (owner read/write, others read).
-- **`[]byte(b.format())`** — `WriteFile` wants raw bytes, so the formatted string is
+- **`[]byte(b.format())`**: `WriteFile` wants raw bytes, so the formatted string is
   converted to a `[]byte`.
-- **`panic(err)`** — if writing fails, crash with the error (a blunt but valid way to
+- **`panic(err)`**: if writing fails, crash with the error (a blunt but valid way to
   surface an unrecoverable problem).
 
 The repo already contains saved output from running this stage:
@@ -270,4 +270,4 @@ interngoLang/saving files/bills/osad.txt
 ## The whole arc in one sentence
 
 > **struct + methods** → **read input** → **switch on choice** → **parse & mutate** →
-> **save to disk** — each folder is the previous one plus exactly one new Go skill.
+> **save to disk**, each folder is the previous one plus exactly one new Go skill.

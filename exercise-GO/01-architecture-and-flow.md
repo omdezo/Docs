@@ -1,4 +1,4 @@
-# exercise-GO — Architecture & Program Flow
+# exercise-GO, Architecture & Program Flow
 
 This page explains **how the whole program is wired together** before we dive into
 the individual exercises. Understanding the pattern once means every tier reads the
@@ -23,13 +23,13 @@ same way afterwards.
 
 Every tier follows the **same three-part recipe**:
 
-1. **An input function** — prompts the user, reads a line, converts/validates it,
+1. **An input function**: prompts the user, reads a line, converts/validates it,
    and returns either a value or an `error`.
-2. **A logic function** — takes clean typed values and does the actual work.
-3. **A menu loop** — a `for {}` that prints options, calls the input + logic
+2. **A logic function**: takes clean typed values and does the actual work.
+3. **A menu loop**: a `for {}` that prints options, calls the input + logic
    functions, and decides whether to loop again or return.
 
-This separation (input ≠ logic) is what makes the **Hard** tier testable — the
+This separation (input ≠ logic) is what makes the **Hard** tier testable, the
 logic functions there have no `fmt.Print` calls, so tests can call them directly.
 
 ## The shared input helper
@@ -46,11 +46,11 @@ func getInput(prompt string, r *bufio.Reader) (string, error) {
 
 **Line by line:**
 
-- `fmt.Print(prompt)` — shows the prompt **without** a trailing newline, so the
+- `fmt.Print(prompt)`: shows the prompt **without** a trailing newline, so the
   cursor sits right after the text (e.g. `Enter a number: ▮`).
-- `r.ReadString('\n')` — reads everything the user types up to and including the
+- `r.ReadString('\n')`: reads everything the user types up to and including the
   Enter key (the `\n` newline character).
-- `strings.TrimSpace(input)` — strips the trailing newline and any stray spaces,
+- `strings.TrimSpace(input)`: strips the trailing newline and any stray spaces,
   so `"5\n"` becomes `"5"`.
 - It returns the cleaned string **and** the error, following Go's
   `(value, error)` convention.
@@ -60,7 +60,7 @@ func getInput(prompt string, r *bufio.Reader) (string, error) {
 > passed down into every menu. Using one shared reader avoids subtle bugs where
 > two different readers buffer `stdin` separately and "eat" each other's input.
 
-## `main.go` — the entry point
+## `main.go`, the entry point
 
 ```go
 func main() {
@@ -100,17 +100,17 @@ func main() {
 
 **How it works:**
 
-1. **Create the reader once** — `bufio.NewReader(os.Stdin)` wraps standard input.
-2. **Infinite loop** — `for {}` keeps the menu alive until the user explicitly exits.
+1. **Create the reader once**: `bufio.NewReader(os.Stdin)` wraps standard input.
+2. **Infinite loop**: `for {}` keeps the menu alive until the user explicitly exits.
 3. **Print the menu**, then ask for a choice with `getInput`.
-4. **Error guard** — if reading failed, print a message and `continue` (re-loop).
-5. **Exit path** — option `"4"` calls `break`, which leaves the `for` loop and ends
+4. **Error guard**: if reading failed, print a message and `continue` (re-loop).
+5. **Exit path**: option `"4"` calls `break`, which leaves the `for` loop and ends
    the program.
-6. **Dispatch** — a `switch` routes to the right tier:
+6. **Dispatch**: a `switch` routes to the right tier:
    - `easy.Easy(reader)` is called directly.
    - Medium and Hard go through small wrapper functions (`runMediumMenu` /
      `runHardMenu`) that print a header and add a "Press Enter to return" pause.
-7. **default** — any other text reprints an "invalid tier" message and loops again.
+7. **default**: any other text reprints an "invalid tier" message and loops again.
 
 The two wrappers:
 
@@ -147,11 +147,11 @@ import (
 )
 ```
 
-- `exercise-go/easy`, `.../medium`, `.../hard` — the three local packages. The
+- `exercise-go/easy`, `.../medium`, `.../hard`: the three local packages. The
   `exercise-go/` prefix comes from the module name declared in `go.mod`.
-- `bufio`, `os` — buffered reading from standard input.
-- `fmt` — printing and formatting.
-- `strings` — `TrimSpace` in the input helper.
+- `bufio`, `os`: buffered reading from standard input.
+- `fmt`: printing and formatting.
+- `strings`: `TrimSpace` in the input helper.
 
 ## The `go.mod` file
 
@@ -167,7 +167,7 @@ Go version pins the language features available.
 
 ---
 
-### Screenshot — full menu navigation
+### Screenshot, full menu navigation
 
 ![Navigating from main menu into a tier](../assets/screenshots/exercise-go/menu-navigation.png)
-*Screenshot placeholder — replace with a screenshot showing the main menu and a tier sub-menu.*
+*Screenshot placeholder: replace with a screenshot showing the main menu and a tier sub-menu.*
